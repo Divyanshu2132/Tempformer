@@ -5,7 +5,7 @@
 Tempformer generates heavy-atom structural ensembles of a protein at a user-specified temperature. It is an SE(3) diffusion model: residue frames (translations and rotations) and side-chain χ angles are denoised jointly by a stack of Invariant Point Attention (IPA) layers, conditioned on per-protein embeddings (AlphaFold/ColabFold by default, or ESM-2 / DCA) and on the temperature. It is trained jointly across the five temperatures (320–450 K) of the [mdCATH](https://github.com/compsciencelab/mdCATH) dataset.
 
 <p align="center">
-  <img src="assets/pipeline.png" alt="Tempformer pipeline: evolutionary + temperature conditioning into an SE(3) diffusion model, validated against RMSF, secondary structure, TICA, thermostability, and EI allostery" width="900">
+  <img src="assets/pipeline.png" alt="Tempformer pipeline: evolutionary + temperature conditioning into an SE(3) diffusion model, validated against RMSF, secondary structure, TICA and thermostability" width="900">
 </p>
 
 ## Key results
@@ -14,7 +14,6 @@ Tempformer generates heavy-atom structural ensembles of a protein at a user-spec
 - **Secondary structure** decays non-uniformly along the sequence with temperature, tracking coevolutionary contact stability rather than a single global "disorder" parameter.
 - **TICA / folding-funnel projections** for twelve fast-folding proteins, evaluated at their correct MD simulation temperature, show generated ensembles redistributing into MD-supported high-free-energy basins at high temperature.
 - **Relative thermostability rankings** (Q = 0.4 native-contact threshold, 51-protein benchmark) correlate with experimental melting temperatures (r = 0.52) and correctly order mesophile/hyperthermophile and point-mutant pairs, despite a systematic high bias from finite-simulation training data.
-- **Enzyme I (EI) allostery** is reported as a boundary result: Tempformer captures static multidomain flexibility but not the domain-selective, interdomain coupling that drives genuine allosteric switching — a gap attributed to training on predominantly short, single-domain trajectories.
 
 ## Model
 
