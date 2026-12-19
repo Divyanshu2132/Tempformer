@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+
+# IGSO(3) lookup tables, rebuilt on the first import of model/so3.py
+.so3_*.npy
+
+# figures drawn from data/figure_data; the scripts that draw them are tracked
+figures/output/
+
+# checkpoints and run output
+weights/
+logs/
+outputs/
+
+.DS_Store
+.ipynb_checkpoints/

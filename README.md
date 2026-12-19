@@ -61,6 +61,7 @@ Tempformer/
 │   └── sampling.py             # reverse diffusion (SDE/ODE) and ensemble metrics against MD
 ├── data/
 │   ├── dataset.py              # mdCATH frames + ColabFold embeddings -> training samples and sampling inputs
+│   ├── figure_data/            # processed results and example ensembles behind the figures (see its README)
 │   └── splits/                 # make_split.py, make_split_asamt.py: seed-42 train/validation FASTA splits;
 │                               # make_test_split.py: held-out test domains for the 1000-domain runs
 ├── training/
@@ -83,6 +84,12 @@ Tempformer/
 │   ├── runner.py               # Minimizer: minimizes a topology PDB + DCD ensemble in batches
 │   ├── topology.py             # residue tables, atom14 <-> mdtraj conversion
 │   └── params/                 # force-field parameters and the mdcath / atlas protocols
+├── figures/                    # the scripts that draw the paper's figures from data/figure_data (see its README)
+│   ├── figures.ipynb           # all of them in one notebook
+│   ├── figure2_rmsf_ensembles.py, figure3_helix_contacts.py, figure4_fast_folding_tica.py,
+│   ├── figure5_melting_mutations.py, figure6_nmr_ensembles.py
+│   ├── prepare_*.py            # the two reductions of data too large to ship
+│   └── render_structures.py    # the PyMOL renders of the structure panels
 └── assets/
     └── pipeline.png
 ```
@@ -129,7 +136,7 @@ Both still take the template from the ColabFold rank_001 model unless `--no-temp
 - a sibling folder `../temp_sim_dataset/` for mdCATH frames (`filtered_train_data/`), ESM-2 and DCA embeddings, and the benchmark sets;
 - `weights/` for checkpoints.
 
-Embeddings, MD data, benchmark sets and trained checkpoints are not included in this repository.
+Embeddings, MD data, benchmark sets and trained checkpoints are not included in this repository. `data/figure_data/` holds only the processed results and example ensembles that the figures are drawn from.
 
 ## Usage
 
@@ -214,6 +221,23 @@ python -m evaluation.simplefold_nmr_benchmark --bench nmr_benchmark/ --cache sim
 ```
 
 Run any script with `--help` for its full list of options, e.g. `python -m generation.generate --help`.
+
+### Figures
+
+The paper's figures are drawn by the scripts in [`figures/`](figures), from the processed results and example
+ensembles in [`data/figure_data/`](data/figure_data) that this repository ships. Nothing else is needed: no
+weights, no training data.
+
+```bash
+cd figures
+python figure2_rmsf_ensembles.py     # ... figure3_helix_contacts.py, figure4_fast_folding_tica.py,
+                                     #     figure5_melting_mutations.py, figure6_nmr_ensembles.py
+jupyter notebook figures.ipynb       # all of them in one notebook
+```
+
+[`figures/README.md`](figures/README.md) says what each figure reads, and how the two inputs too large to ship
+(the mdCATH file of the Figure 2 example domain, and the fast-folding trajectories and ensembles of Figure 4)
+were reduced to what is here.
 
 ## Citation
 
